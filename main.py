@@ -3,7 +3,7 @@
 from pathlib import Path
 
 LINE = "v2.4.1 — Fixed: the alarm now snoozes itself. Known issue: the snooze button has gained sentience and negotiates in five-minute increments."
-LIMIT = 160  # the gate takes 1..160 characters
+LIMIT = 160  # the gate takes 1..160 characters; the line must fit
 
 
 def entry_text():
