@@ -1,24 +1,24 @@
-import os
+"""One original line for make.fun's "Release Notes From Real Life" bounty."""
 
-ENTRY = "v2.4.1 — Fixed: the alarm now snoozes itself. Known issue: the snooze button has gained sentience and negotiates in five-minute increments."
-MAX_CHARS = 160  # gate: entry must be 1..160 characters
+from pathlib import Path
+
+LINE = "v2.4.1 — Fixed: the alarm now snoozes itself. Known issue: the snooze button has gained sentience and negotiates in five-minute increments."
+LIMIT = 160  # the gate takes 1..160 characters
 
 
 def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
+    text = LINE.strip()
+    assert 1 <= len(text) <= LIMIT, "entry must fit the gate"
     return text
 
 
 def main():
-    out_dir = "/output"
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        target = Path("/output") / "entry.txt"
+        target.parent.mkdir(parents=True, exist_ok=True)
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        target = Path("entry.txt")
+    target.write_text(entry_text(), encoding="utf-8")
 
 
 if __name__ == "__main__":
