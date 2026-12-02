@@ -1,7 +1,7 @@
 import os
 
 ENTRY = "v2.4.1 — Fixed: the alarm now snoozes itself. Known issue: the snooze button has gained sentience and negotiates in five-minute increments."
-MAX_CHARS = 160  # the gate accepts 1..160 characters
+MAX_CHARS = 160  # gate: entry must be 1..160 characters
 
 
 def entry_text():
